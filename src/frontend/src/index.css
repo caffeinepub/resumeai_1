@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Fonts ─────────────────────────────────────────────────────── */
+@font-face {
+  font-family: "Fraunces";
+  src: url("/assets/fonts/Fraunces.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cabinet Grotesk";
+  src: url("/assets/fonts/CabinetGrotesk-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/PlusJakartaSans-Variable.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ─── Design Tokens ──────────────────────────────────────────────── */
+@layer base {
+  :root {
+    --background: 0.12 0.012 250;
+    --foreground: 0.95 0.01 90;
+    --card: 0.15 0.012 250;
+    --card-foreground: 0.95 0.01 90;
+    --popover: 0.15 0.012 250;
+    --popover-foreground: 0.95 0.01 90;
+    --primary: 0.65 0.18 240;
+    --primary-foreground: 0.98 0.005 240;
+    --secondary: 0.18 0.01 250;
+    --secondary-foreground: 0.8 0.01 90;
+    --muted: 0.18 0.008 250;
+    --muted-foreground: 0.55 0.01 90;
+    --accent: 0.2 0.02 240;
+    --accent-foreground: 0.9 0.01 90;
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+    --border: 0.25 0.015 250;
+    --input: 0.22 0.01 250;
+    --ring: 0.65 0.18 240;
+    --radius: 0.75rem;
+
+    /* Charts */
+    --chart-1: 0.65 0.18 240;
+    --chart-2: 0.55 0.15 240;
+    --chart-3: 0.45 0.12 240;
+    --chart-4: 0.35 0.09 240;
+    --chart-5: 0.25 0.06 240;
+
+    /* Sidebar */
+    --sidebar: 0.1 0.01 250;
+    --sidebar-foreground: 0.9 0.01 90;
+    --sidebar-primary: 0.65 0.18 240;
+    --sidebar-primary-foreground: 0.98 0.005 240;
+    --sidebar-accent: 0.18 0.01 250;
+    --sidebar-accent-foreground: 0.9 0.01 90;
+    --sidebar-border: 0.2 0.01 250;
+    --sidebar-ring: 0.65 0.18 240;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply tracking-tight;
+  }
+}
+
+/* ─── Helper Classes ─────────────────────────────────────────────── */
+@layer utilities {
+  .gradient-mesh {
+    background: radial-gradient(
+        ellipse at 60% 0%,
+        oklch(0.18 0.06 240 / 0.35) 0%,
+        transparent 60%
+      ),
+      radial-gradient(
+        ellipse at 0% 100%,
+        oklch(0.14 0.04 260 / 0.4) 0%,
+        transparent 50%
+      ), oklch(0.12 0.012 250);
+  }
+
+  .gold-border-card {
+    border: 1px solid oklch(0.65 0.18 240 / 0.25);
+  }
+
+  .card-hover {
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+  }
+  .card-hover:hover {
+    border-color: oklch(0.65 0.18 240 / 0.4);
+    box-shadow: 0 4px 32px oklch(0.65 0.18 240 / 0.1);
+    transform: translateY(-2px);
+  }
+
+  .sidebar-glow {
+    box-shadow: 1px 0 0 oklch(0.25 0.015 250);
+  }
+
+  .gold-text {
+    color: oklch(0.65 0.18 240);
+  }
+
+  .gold-glow-btn {
+    box-shadow: 0 4px 24px oklch(0.65 0.18 240 / 0.25);
+  }
+  .gold-glow-btn:hover {
+    box-shadow: 0 6px 32px oklch(0.65 0.18 240 / 0.4);
+  }
+
+  .text-gradient-gold {
+    background: linear-gradient(
+      135deg,
+      oklch(0.75 0.2 230),
+      oklch(0.55 0.22 260)
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}

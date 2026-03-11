@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/PlusJakartaSans.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cabinet Grotesk";
+  src: url("/assets/fonts/CabinetGrotesk.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("/assets/fonts/Fraunces.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* Rich blue/slate SaaS theme */
+    --background: 0.98 0.004 250;
+    --foreground: 0.18 0.02 255;
+
+    --card: 1 0 0;
+    --card-foreground: 0.18 0.02 255;
+
+    --popover: 1 0 0;
+    --popover-foreground: 0.18 0.02 255;
+
+    --primary: 0.52 0.22 255;
+    --primary-foreground: 0.99 0 0;
+
+    --secondary: 0.94 0.015 250;
+    --secondary-foreground: 0.28 0.04 255;
+
+    --muted: 0.94 0.008 250;
+    --muted-foreground: 0.52 0.03 255;
+
+    --accent: 0.62 0.14 200;
+    --accent-foreground: 0.99 0 0;
+
+    --destructive: 0.58 0.24 27;
+    --destructive-foreground: 0.99 0 0;
+
+    --border: 0.88 0.01 250;
+    --input: 0.88 0.01 250;
+    --ring: 0.52 0.22 255;
+
+    --chart-1: 0.52 0.22 255;
+    --chart-2: 0.62 0.14 200;
+    --chart-3: 0.72 0.16 160;
+    --chart-4: 0.82 0.14 120;
+    --chart-5: 0.65 0.18 30;
+
+    --sidebar: 0.14 0.03 255;
+    --sidebar-foreground: 0.92 0.01 250;
+    --sidebar-primary: 0.62 0.18 255;
+    --sidebar-primary-foreground: 0.99 0 0;
+    --sidebar-accent: 0.22 0.04 255;
+    --sidebar-accent-foreground: 0.92 0.01 250;
+    --sidebar-border: 0.25 0.04 255;
+    --sidebar-ring: 0.52 0.22 255;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Cabinet Grotesk", sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer utilities {
+  .gradient-mesh {
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 0%, oklch(0.75 0.12 255 / 0.15) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 100%, oklch(0.65 0.12 200 / 0.12) 0%, transparent 60%),
+      oklch(var(--background));
+  }
+
+  .sidebar-glow {
+    box-shadow: inset -1px 0 0 oklch(var(--sidebar-border));
+  }
+
+  .card-hover {
+    @apply transition-all duration-200;
+  }
+  .card-hover:hover {
+    box-shadow: 0 8px 30px oklch(0.52 0.22 255 / 0.12), 0 2px 8px oklch(0.52 0.22 255 / 0.08);
+    transform: translateY(-2px);
+  }
+
+  .print-only {
+    display: none;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  body {
+    background: white !important;
+  }
+}
